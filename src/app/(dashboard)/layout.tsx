@@ -15,9 +15,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
     .single();
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 lg:flex">
       <Navbar user={profile} />
-      <main className="max-w-5xl mx-auto px-4 py-8">{children}</main>
+      <main className="w-full px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl">{children}</div>
+      </main>
     </div>
   );
 }

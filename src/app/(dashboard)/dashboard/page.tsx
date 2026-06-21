@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import Link from 'next/link';
 import type { LeaveRequest } from '@/types';
+import LeaveCalendar from '@/components/ui/LeaveCalendar';
 
 const statusConfig = {
   pending:  { label: 'รอดำเนินการ', cls: 'bg-amber-100 text-amber-700',   dot: 'bg-amber-400' },
@@ -88,6 +89,8 @@ export default async function DashboardPage() {
           </div>
         </section>
       )}
+
+      <LeaveCalendar />
 
       {/* Leave history */}
       <section>

@@ -32,6 +32,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 export const api = {
   leaveRequests: {
     list: () => request('/leave-requests'),
+    calendar: (start: string, end: string) =>
+      request(`/leave-requests/calendar?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`),
     get: (id: string) => request(`/leave-requests/${id}`),
     create: (body: unknown) => request('/leave-requests', { method: 'POST', body: JSON.stringify(body) }),
     approve: (id: string, action: 'approve' | 'reject') =>

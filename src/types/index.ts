@@ -31,6 +31,7 @@ export interface LeaveRequest {
   end_date: string;
   total_days: number;
   reason: string | null;
+  period_type?: 'full' | 'half_morning' | 'half_afternoon';
   current_step: number;
   status: 'pending' | 'approved' | 'rejected';
   approver_id: string | null;
