@@ -21,6 +21,7 @@ interface PermissionDef {
 }
 
 const PERMISSION_DEFS: PermissionDef[] = [
+  { key: 'menu.approval_history', label: 'ประวัติการอนุมัติ', category: 'เมนูหลัก', desc: 'เห็นเมนูและหน้าประวัติรายการที่เคยอนุมัติ/ปฏิเสธ' },
   { key: 'menu.pending',           label: 'เมนูรออนุมัติ',      category: 'เมนูหลัก',   desc: 'เห็นและเข้าหน้ารออนุมัติได้' },
   { key: 'menu.admin.users',       label: 'จัดการผู้ใช้',       category: 'เมนู Admin', desc: 'เห็นเมนูและแก้ไขข้อมูลผู้ใช้' },
   { key: 'menu.admin.approval',    label: 'ลำดับอนุมัติ',       category: 'เมนู Admin', desc: 'กำหนด approval chain' },

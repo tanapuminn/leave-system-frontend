@@ -41,6 +41,8 @@ export const api = {
     me: () => request('/users/me'),
     list: () => request('/users'),
     create: (body: unknown) => request('/users', { method: 'POST', body: JSON.stringify(body) }),
+    linkLineLogin: (body: { code: string; redirect_uri: string }) =>
+      request('/users/me/line-login', { method: 'POST', body: JSON.stringify(body) }),
     update: (id: string, body: unknown) =>
       request(`/users/${id}`, { method: 'PUT', body: JSON.stringify(body) }),
     getQuotas: (id: string) => request(`/users/${id}/quotas`),

@@ -32,6 +32,7 @@ export default function Navbar({ user }: NavbarProps) {
     if (isAdmin) {
       setPerms(new Set([
         'menu.pending',
+        'menu.approval_history',
         'menu.admin.users',
         'menu.admin.approval',
         'menu.admin.holidays',
@@ -59,9 +60,14 @@ export default function Navbar({ user }: NavbarProps) {
   }, [perms]);
 
   async function handleSignOut() {
-    await supabase.auth.signOut();
-    router.push('/login');
-    router.refresh();
+    try {
+      await supabase.auth.signOut();
+    } catch (err) {
+      console.warn('Sign out failed, redirecting to login anyway', err);
+    } finally {
+      router.push('/login');
+      router.refresh();
+    }
   }
 
   return (
@@ -86,6 +92,11 @@ export default function Navbar({ user }: NavbarProps) {
                   {pendingCount > 99 ? '99+' : pendingCount}
                 </span>
               )}
+            </Link>
+          )}
+          {perms.has('menu.approval_history') && (
+            <Link href="/approval-history" className="text-sm text-gray-600 hover:text-blue-600">
+              ประวัติอนุมัติ
             </Link>
           )}
           {perms.has('menu.admin.users') && (

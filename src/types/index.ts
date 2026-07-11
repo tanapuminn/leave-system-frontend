@@ -46,3 +46,13 @@ export interface Holiday {
   holiday_date: string;
   name: string;
 }
+
+export interface ApprovalAction {
+  id: number;
+  leave_request_id: string;
+  approver_id: string;
+  approval_step: number;
+  action: 'approve' | 'reject';
+  created_at: string;
+  leave_request?: LeaveRequest;
+}

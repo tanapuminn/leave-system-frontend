@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import Link from 'next/link';
+import LineConnectButton from '@/components/line/LineConnectButton';
 import type { LeaveRequest } from '@/types';
 
 const statusConfig = {
@@ -26,7 +27,7 @@ export default async function DashboardPage() {
       .eq('year', year),
     supabase
       .from('users')
-      .select('full_name')
+      .select('full_name, line_user_id')
       .eq('id', user!.id)
       .single(),
   ]);
@@ -50,6 +51,7 @@ export default async function DashboardPage() {
               ไม่มีใบลาค้างอยู่
             </div>
           )}
+          <LineConnectButton connected={Boolean(profile?.line_user_id)} />
           <Link
             href="/leave/new"
             className="bg-white text-blue-700 font-semibold text-sm px-4 py-1.5 rounded-xl hover:bg-blue-50 transition-colors"
